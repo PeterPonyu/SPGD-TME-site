@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteNav } from "./site-nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,11 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="refuse-band">
         <header>
           <strong>SCPT</strong>
-          <nav>
-            <Link href="/">Home</Link>
-            <Link href="/object/">Object</Link>
-            <Link href="/bounds/">Bounds</Link>
-          </nav>
+          <SiteNav />
         </header>
         <main>{children}</main>
         <footer>
