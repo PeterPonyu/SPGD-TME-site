@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  NEXT_PUBLIC_BASE_PATH: /SCPT-site
+  NEXT_PUBLIC_BASE_PATH: /SPGT-site
 
 jobs:
   build:

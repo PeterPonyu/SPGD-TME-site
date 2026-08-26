@@ -1,15 +1,23 @@
+import { SITE } from "@/lib/site";
+
 export default function BoundsPage() {
   return (
     <>
       <h1>Bounds</h1>
       <p>
-        This leaf does not report a clinical assay, a survival model, or a
-        multi-method ranking. It does not reprint the published composition
-        estimator site, and it does not host a manuscript PDF.
+        {SITE.mark} does not report a clinical assay, a survival model, or a
+        multi-method ranking. It does not host figures, numeric locks, or a
+        manuscript PDF. It does not reprint the{" "}
+        <a href={SITE.siblingUrl}>published SPGD site</a>.
       </p>
       <p>
-        Materials stay on disk in a separate workbench. Hashes and tables, when
-        they exist, are not mirrored here.
+        Materials, hashes, and donor tables stay in a separate local
+        workbench. When those files exist, they are not copied onto this
+        leaf.
+      </p>
+      <p>
+        This page is an index of the object and its author, not a submission
+        package and not a journal skin.
       </p>
     </>
   );

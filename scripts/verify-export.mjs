@@ -3,7 +3,14 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const out = join(process.cwd(), "out");
-const required = ["index.html", "object/index.html", "bounds/index.html", ".nojekyll"];
+const required = [
+  "index.html",
+  "object/index.html",
+  "people/index.html",
+  "protocol/index.html",
+  "bounds/index.html",
+  ".nojekyll",
+];
 let failed = 0;
 
 for (const rel of required) {
@@ -30,6 +37,8 @@ const banned = [
   /spot-lattice/,
   /Get started|Try now|Launch now/i,
   />Abstract<|>Cite<|>Team</,
+  /\bSCPT\b/,
+  /\bSAPT\b/,
 ];
 for (const re of banned) {
   if (re.test(blob)) {
@@ -41,6 +50,10 @@ for (const re of banned) {
 const objectHtml = readFileSync(join(out, "object/index.html"), "utf8");
 if (objectHtml.includes('href="./bounds/"') || objectHtml.includes('href="./object/"')) {
   console.error("FAIL: object page still has ./ relative nav (404 after hydrate)");
+  failed += 1;
+}
+if (!blob.includes("Zeyu Fu")) {
+  console.error("FAIL: author Zeyu Fu must appear on the leaf");
   failed += 1;
 }
 

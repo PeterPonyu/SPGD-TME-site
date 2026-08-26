@@ -42,8 +42,13 @@ footer {
 }
 
 main {
-  padding: 1.5rem;
-  max-width: 40rem;
+  padding: 1.75rem 1.5rem 2.5rem;
+  max-width: 46rem;
+}
+
+.kicker {
+  color: var(--mute);
+  font-size: 1.05rem;
 }
 
 nav a {
