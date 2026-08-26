@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
-
-const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const metadata: Metadata = {
   title: "SCPT — mixed-spot composition",
@@ -16,9 +15,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header>
           <strong>SCPT</strong>
           <nav>
-            <a href={`${base}/`}>Home</a>
-            <a href={`${base}/object/`}>Object</a>
-            <a href={`${base}/bounds/`}>Bounds</a>
+            <Link href="/">Home</Link>
+            <Link href="/object/">Object</Link>
+            <Link href="/bounds/">Bounds</Link>
           </nav>
         </header>
         <main>{children}</main>

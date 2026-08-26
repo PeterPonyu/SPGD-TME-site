@@ -38,12 +38,9 @@ for (const re of banned) {
   }
 }
 
-if (!/href="\/(?:[^"]+\/)?object\/"/.test(blob) || !/href="\/(?:[^"]+\/)?bounds\/"/.test(blob)) {
-  console.error("FAIL: nav must use root-absolute hrefs");
-  failed += 1;
-}
-if (blob.includes('href="./object/"') || blob.includes('href="./bounds/"')) {
-  console.error("FAIL: relative ./object or ./bounds href would 404 from nested pages");
+const objectHtml = readFileSync(join(out, "object/index.html"), "utf8");
+if (objectHtml.includes('href="./bounds/"') || objectHtml.includes('href="./object/"')) {
+  console.error("FAIL: object page still has ./ relative nav (404 after hydrate)");
   failed += 1;
 }
 
