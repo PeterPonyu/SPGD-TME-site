@@ -38,5 +38,14 @@ for (const re of banned) {
   }
 }
 
+if (!/href="\/(?:[^"]+\/)?object\/"/.test(blob) || !/href="\/(?:[^"]+\/)?bounds\/"/.test(blob)) {
+  console.error("FAIL: nav must use root-absolute hrefs");
+  failed += 1;
+}
+if (blob.includes('href="./object/"') || blob.includes('href="./bounds/"')) {
+  console.error("FAIL: relative ./object or ./bounds href would 404 from nested pages");
+  failed += 1;
+}
+
 if (failed) process.exit(1);
 console.log("VERIFY_OK", htmls.length, "html");
