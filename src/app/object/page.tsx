@@ -6,10 +6,10 @@ export default function ObjectPage() {
       <h1>Object</h1>
       <p>
         {SITE.mark} names the TME companion, not a second implementation of
-        published SPGD. The mother estimator stays as published: specificity
-        weights, a weighted generalized-KL fit, a platform factor, a held-out
-        self-gate, and a simplex projection. Those steps are not restated as
-        a new method.
+        SPGD. The mother estimator stays as archived: specificity weights, a
+        weighted generalized-KL fit, a platform factor, a held-out self-gate,
+        and a simplex projection. Those steps are not restated as a new
+        method, and none of their constants is retuned here.
       </p>
       <p>
         Two additions sit on that estimator and are locked before evaluation.

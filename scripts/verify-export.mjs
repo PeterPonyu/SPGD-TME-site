@@ -39,6 +39,11 @@ const banned = [
   />Abstract<|>Cite<|>Team</,
   /\bSCPT\b/,
   /\bSAPT\b/,
+  // The companion manuscript discloses SPGD as under review. A public page
+  // calling it published outranks the paper in search and is the cheapest
+  // contradiction for a reviewer to find.
+  /published\s+(?:the\s+)?SPGD/i,
+  /SPGD[^.<]{0,40}\bis published\b/i,
 ];
 for (const re of banned) {
   if (re.test(blob)) {

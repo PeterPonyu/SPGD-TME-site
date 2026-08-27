@@ -5,7 +5,7 @@ export default function ProtocolPage() {
     <>
       <h1>Protocol</h1>
       <p>
-        Start from the published training-free estimator. Do not retune its
+        Start from the archived training-free estimator. Do not retune its
         constants for this companion. The two additions below are fixed
         before any sweep or transfer is read as a result.
       </p>
