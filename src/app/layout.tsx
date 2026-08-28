@@ -11,15 +11,18 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="refuse-band">
+      {/* The footer used to list what this site is not: not a journal article,
+          no figures, no numeric results. Saying so is itself a statement about
+          an unpublished paper, and a repository index has no reason to make
+          one. It names the project and its author. */}
+      <body className="site-band">
         <header>
           <strong>{SITE.mark}</strong>
           <SiteNav />
         </header>
         <main>{children}</main>
         <footer>
-          Public leaf for {SITE.mark}. Author {SITE.author.name}. Not a journal
-          article. No figures and no numeric results are hosted here.
+          {SITE.mark}. Author {SITE.author.name}.
         </footer>
       </body>
     </html>

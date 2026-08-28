@@ -4,10 +4,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const items = [
   { href: "/", label: "Home" },
-  { href: "/object/", label: "Object" },
   { href: "/people/", label: "People" },
-  { href: "/protocol/", label: "Protocol" },
-  { href: "/bounds/", label: "Bounds" },
 ] as const;
 
 export function SiteNav() {

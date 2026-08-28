@@ -16,7 +16,7 @@ body {
   padding: 0;
 }
 
-body.refuse-band {
+body.site-band {
   background: var(--paper);
   color: var(--ink);
   font-family: "Iowan Old Style", Palatino, "Palatino Linotype", serif;
