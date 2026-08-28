@@ -9,17 +9,17 @@ export default function HomePage() {
         tumor-microenvironment spot composition.
       </p>
       <p>
-        {SITE.mark} is the public mark for the tumor-microenvironment companion
-        to the SPGD estimator. The mother method recovers cell-type mix inside
-        mixed spatial spots under a training-free budget. This companion adds
-        a locked refuse rule on near-collinear malignant signatures, and it
-        splits donors by patient identity rather than by slide name.
+        {SITE.mark} is the public mark for a methods object: mixed-spot
+        tumor-microenvironment composition, reported only where the reference
+        can support a malignant coordinate. It adds a locked refuse rule on
+        near-collinear malignant signatures, and it splits donors by patient
+        identity rather than by slide name.
       </p>
       <p>
-        SPGD is not a published article. Its{" "}
-        <a href={SITE.siblingArchiveUrl}>software archive</a> is public and the
-        estimator manuscript is under review, so neither method has an article
-        DOI yet.
+        The composition estimator it holds fixed, SPGD, is released software
+        with a public{" "}
+        <a href={SITE.priorArchiveUrl}>software archive</a>. {SITE.mark} builds
+        on it as prior work and retunes none of its constants.
       </p>
       <p>
         The physical object is that mix, plus the moment a tumor fraction must
@@ -29,7 +29,7 @@ export default function HomePage() {
       <p>
         Correspondence: <a href={SITE.author.github}>{SITE.author.name}</a>.
         This leaf is a public index. It does not reprint the{" "}
-        <a href={SITE.siblingUrl}>SPGD site</a> and it does not host a
+        <a href={SITE.priorUrl}>SPGD site</a> and it does not host a
         manuscript PDF.
       </p>
       <p>

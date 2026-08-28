@@ -15,7 +15,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  NEXT_PUBLIC_BASE_PATH: /SPGT-site
+  # Read from the repository rather than written down, so renaming the repo
+  # moves the Pages URL and the export's base path together. Hard-coding it
+  # meant a rename shipped a site whose every asset pointed at the old name.
+  NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
 
 jobs:
   build:

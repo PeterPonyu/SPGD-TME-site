@@ -39,9 +39,16 @@ const banned = [
   />Abstract<|>Cite<|>Team</,
   /\bSCPT\b/,
   /\bSAPT\b/,
-  // The companion manuscript discloses SPGD as under review. A public page
-  // calling it published outranks the paper in search and is the cheapest
-  // contradiction for a reviewer to find.
+  /\bSPGT\b/,
+  // The submission presents this work as standalone: SPGD is prior software it
+  // cites, not a second manuscript. A public page that outranks the article and
+  // describes a relationship the paper does not claim is the cheapest
+  // contradiction for a reviewer to find, so the words fail the build.
+  /\bcompanion\b/i,
+  /\bsibling\b/i,
+  /under\s+review/i,
+  // SPGD has a software archive, not an article DOI. Its own leaf owns that
+  // claim; this one may not upgrade it.
   /published\s+(?:the\s+)?SPGD/i,
   /SPGD[^.<]{0,40}\bis published\b/i,
 ];
