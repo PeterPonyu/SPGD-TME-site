@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPGD-TME: which cell types share a patch of tumour</title>
+<meta name="description" content="A research project on estimating which cell types occupy a mixed patch of tumour tissue in spatial transcriptomics data. It builds on SPGD.">
+<link rel="canonical" href="https://peterponyu.github.io/SPGD-TME-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SPGD-TME: which cell types share a patch of tumour">
+<meta property="og:description" content="Lay a line through a drawn tumour and see, patch by patch, how the mix of cell types changes from the stroma to the nest.">
+<meta property="og:url" content="https://peterponyu.github.io/SPGD-TME-site/">
+<meta property="og:image" content="https://peterponyu.github.io/SPGD-TME-site/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d0e28">
+<script src="theme.js"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/field-serif-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="field">
+<header class="top">
+  <a class="name" href="#main">SPGD-TME</a>
+  <nav aria-label="On this page"><a href="#cells">Cells</a><a href="#project">Project</a><a href="#people">People</a><a href="#code">Code</a></nav>
+  <a class="home" href="https://peterponyu.github.io/">Zeyu Fu</a>
+  <button class="mode" type="button" data-theme-toggle aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</header>
+<main id="main">
+  <div class="say">
+    <h1>A tumour is a mixture. Of what, and where?</h1>
+    <p>Between the tumour cells live fibroblasts, vessels and immune cells. Spatial transcriptomics measures tissue patch by patch, and a patch usually holds several of them. SPGD-TME is a research project on estimating which cell types occupy such a patch.</p>
+  </div>
+  <figure>
+    <div class="view" role="group" aria-label="Tumour tissue with a line of patches" aria-describedby="alt">
+      <canvas class="quiet" aria-hidden="true"></canvas>
+      <canvas class="live" aria-hidden="true"></canvas>
+      <button class="end" type="button" aria-label="End A of the line. The arrow keys move it."><span>A</span></button>
+      <button class="end" type="button" aria-label="End B of the line. The arrow keys move it."><span>B</span></button>
+      <div class="steps" role="slider" tabindex="0" aria-label="Patch on the line" aria-valuemin="1" aria-valuemax="22" aria-valuenow="1"></div>
+    </div>
+    <div class="mix">
+      <p class="where">Patch 1</p>
+      <ul>
+        <li><button type="button" aria-pressed="false"><i></i><span>Tumour cells</span> <b>0 %</b></button></li>
+        <li><button type="button" aria-pressed="false"><i></i><span>Macrophages</span> <b>0 %</b></button></li>
+        <li><button type="button" aria-pressed="false"><i></i><span>T cells</span> <b>0 %</b></button></li>
+        <li><button type="button" aria-pressed="false"><i></i><span>B cells</span> <b>0 %</b></button></li>
+        <li><button type="button" aria-pressed="false"><i></i><span>Vessel cells</span> <b>0 %</b></button></li>
+        <li><button type="button" aria-pressed="false"><i></i><span>Fibroblasts</span> <b>0 %</b></button></li>
+      </ul>
+    </div>
+    <div class="under">
+      <p class="ways">Lay the line <button type="button" value="across">across the nest</button> <button type="button" value="rim">along its rim</button> <button type="button" value="stroma">through the stroma</button> or drag A and B. Choose a cell type to light it up in the whole tissue.</p>
+      <figcaption id="alt"><span class="scale" aria-hidden="true"><i></i>100 µm</span> <b>Drawing, not data:</b> a made-up tumour with nests of tumour cells, fibrous stroma around them, immune cells at the rim and small vessels. Each circle is a patch of 55 µm; the bar below it shows the area of each cell type in the patch.</figcaption>
+    </div>
+  </figure>
+  <section class="cells" id="cells" aria-labelledby="h-cells">
+    <div class="head"><h2 id="h-cells">Who lives in a tumour</h2><p>TME stands for tumour microenvironment: everything around and between the tumour cells.</p></div>
+    <ul class="cast">
+      <li><canvas aria-hidden="true"></canvas><h3>Tumour cells</h3><p>Divide without control. In this drawing they form dense nests.</p></li>
+      <li><canvas aria-hidden="true"></canvas><h3>Macrophages</h3><p>Take up dead cells and debris. They can hold a tumour back or help it grow.</p></li>
+      <li><canvas aria-hidden="true"></canvas><h3>T cells</h3><p>Can recognise and kill tumour cells, if they reach them.</p></li>
+      <li><canvas aria-hidden="true"></canvas><h3>B cells</h3><p>Give rise to the cells that make antibodies. They tend to sit in clusters.</p></li>
+      <li><canvas aria-hidden="true"></canvas><h3>Vessel cells</h3><p>Line the small blood vessels that supply the tissue.</p></li>
+      <li><canvas aria-hidden="true"></canvas><h3>Fibroblasts</h3><p>Make the fibres of the stroma, the tissue that holds the nests.</p></li>
+    </ul>
+  </section>
+</main>
+</div>
+
+<div class="page">
+  <section id="project" aria-labelledby="h-project">
+    <h2 id="h-project">The project</h2>
+    <p>SPGD-TME is about the cell-type composition of mixed spots in spatial transcriptomics of tumour tissue. It builds on <a href="https://peterponyu.github.io/SPGD-site/">SPGD</a>, a training-free composition estimator released as a software archive. The SPGD page shows how the signal of a mixed spot comes about and how it can be taken apart.</p>
+    <p>The project is neither a prognostic signature nor a clinical test.</p>
+  </section>
+  <section id="people" aria-labelledby="h-people">
+    <h2 id="h-people">People</h2>
+    <ul class="people">
+      <li><h3>Rui Yang</h3><p>Department of Medical Engineering, Army Medical University, Chongqing, China</p><a href="https://orcid.org/0009-0009-5669-245X">ORCID 0009-0009-5669-245X</a></li>
+      <li><h3>Tianfei Ran</h3><p>Xinqiao Hospital, Second Affiliated Hospital of Army Medical University, Chongqing, China</p><a href="https://orcid.org/0009-0003-0124-7638">ORCID 0009-0003-0124-7638</a></li>
+      <li><h3>Lei Ran</h3><p>Department of Dermatology and Rheumatology, Army Medical University, Chongqing, China</p><a href="https://orcid.org/0009-0002-0565-0240">ORCID 0009-0002-0565-0240</a></li>
+      <li><h3>Zeyu Fu</h3><p>State Key Laboratory of Trauma and Chemical Poisoning, College of Preventive Medicine, Army Medical University, Chongqing, China</p><a href="https://orcid.org/0009-0001-8329-0108">ORCID 0009-0001-8329-0108</a></li>
+    </ul>
+    <p>Correspondence: Zeyu Fu, <a href="https://github.com/PeterPonyu">PeterPonyu on GitHub</a>.</p>
+  </section>
+</div>
+<section class="band" id="code" aria-labelledby="h-code">
+  <h2 id="h-code">Code and citation</h2>
+  <div>
+    <p>The code and the result tables of SPGD, the estimator, are <a href="https://doi.org/10.5281/zenodo.21869990">archived on Zenodo</a> under the CC BY 4.0 licence. The files of this page are <a href="https://github.com/PeterPonyu/SPGD-TME-site">on GitHub</a>.</p>
+    <p>If you use the estimator, please cite the archive:</p>
+    <div class="cite"><p id="cite">Fu, Z. (2026). SPGD (version 1.0.1). Zenodo. https://doi.org/<wbr>10.5281/<wbr>zenodo.21869990</p><button class="copy" type="button">Copy</button></div>
+  </div>
+</section>
+<footer class="foot"><a href="https://peterponyu.github.io/">Zeyu Fu</a><a href="https://peterponyu.github.io/SPGD-site/">SPGD</a><a href="https://github.com/PeterPonyu/SPGD-TME-site/tree/site-2026-12">Earlier version of this site</a><a href="fonts/OFL.txt">Licence of the fonts</a></footer>
+<script src="tumour.js"></script>
+<script src="line.js"></script>
+</body>
+</html>

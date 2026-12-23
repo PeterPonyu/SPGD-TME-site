@@ -14,28 +14,32 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-env:
-  # Read from the repository rather than written down, so renaming the repo
-  # moves the Pages URL and the export's base path together. Hard-coding it
-  # meant a rename shipped a site whose every asset pointed at the old name.
-  NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npm run verify
+      # The site is the folder docs/ as it stands. This step only makes sure that nothing went in that must stay out.
+      - name: Check the pages
+        run: |
+          for page in index.html 404.html people/index.html .nojekyll; do
+            test -f "docs/$page" || { echo "missing: docs/$page"; exit 1; }
+          done
+          for page in object protocol bounds; do
+            test ! -e "docs/$page" || { echo "docs/$page must not be published"; exit 1; }
+          done
+          grep -q "Zeyu Fu" docs/index.html || { echo "the author is missing"; exit 1; }
+          words='/home/[a-z0-9._-]+|spot-lattice|get started|try now|launch now|>(abstract|cite|team)<|\b(SCPT|SAPT|SPGT|companion|sibling|preprint|manuscript|cosine|patient_id|simplex|workbench|tikz|latex)\b|published\s+(the\s+)?SPGD|SPGD[^.<]{0,40}\bis published\b|under\s+review|\bsubmi(t|ss)[a-z]*\b|\bpeer[- ]reviewed\b|\bin\s+press\b|\barticle\s+DOI\b|\babstain|\bpseudo-?spot|\bself-?gat|\bcollinear|\bjournal\s+skin\b'
+          if grep -rnIiP "$words" docs --include='*.html' --include='*.js' --include='*.css'; then
+            echo "The lines above must not be on the site."; exit 1
+          fi
+      # Every link on the site is relative. Only the 404 page, which opens at any address, needs the name of the repository.
+      - name: Set the address of the 404 page
+        run: sed -i 's#<base href="[^"]*">#<base href="/${{ github.event.repository.name }}/">#' docs/404.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
-          path: out
+          path: docs
 
   deploy:
     needs: build

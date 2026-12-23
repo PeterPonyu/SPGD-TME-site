@@ -1,51 +1,23 @@
 # SPGD-TME-site
 
-Public site leaf for SPGD-TME: cell-type composition of mixed spots in spatial
-transcriptomics of tumour tissue.
+The public page of SPGD-TME, a research project on estimating which cell types occupy a mixed patch of tumour tissue in spatial transcriptomics data. It builds on SPGD.
 
-- Live: https://peterponyu.github.io/SPGD-TME-site/
-- Repository: https://github.com/PeterPonyu/SPGD-TME-site
-- SPGD software archive: https://doi.org/10.5281/zenodo.21869990
+- Page: https://peterponyu.github.io/SPGD-TME-site/
+- SPGD, code and result tables: https://doi.org/10.5281/zenodo.21869990 (CC BY 4.0)
 
-## Scope
+## The site
 
-This repository is code. It holds the source of a two-page static site and
-nothing else.
+The folder `docs/` is the site: plain HTML, CSS and JavaScript, nothing to build. `.github/workflows/pages.yml` checks it and uploads it.
 
-## What is deployed
-
-A static HTML export of a Next.js app. No server, no database, no API: GitHub
-Pages serves the exported directory as files. Two routes:
-
-| Route | Page |
+| File | What it is |
 | --- | --- |
-| `/` | What the project is, and the archive of the estimator it builds on |
-| `/people/` | Who works on it, their unit, and their ORCID |
+| `docs/index.html`, `docs/site.css` | the page |
+| `docs/tumour.js` | computes a made-up tumour: nests, stroma, immune cells and vessels |
+| `docs/line.js` | the line from A to B, its patches, the bars below them and the six cell types |
+| `docs/people/` | old address; forwards to the people on the page |
+| `docs/theme.js` | the light or dark choice, shared by all sites of peterponyu.github.io |
+| `docs/fonts/` | subsets of Inria Serif and Inria Sans (renamed) with their licence |
 
-## Repository layout
+All pictures on the page are computed in the browser from random numbers. They are drawings, not data.
 
-```
-src/app/                     one directory per route, plus layout.tsx and globals.css
-src/app/site-nav.tsx         the nav shared by both routes
-src/lib/site.ts              every string that names the project, the URLs, and the people
-scripts/post-export.mjs      writes .nojekyll so Pages serves _next/
-scripts/verify-export.mjs    checks the export
-.github/workflows/pages.yml  builds on push to main and deploys to Pages
-```
-
-`src/lib/site.ts` is the single place where the project is named, so the two
-routes cannot drift apart.
-
-## Build and verify locally
-
-```bash
-NEXT_PUBLIC_BASE_PATH=/SPGD-TME-site npm ci && npm run build && npm run verify
-```
-
-CI does not hard-code that path; it reads the repository name, so renaming the
-repository moves the Pages URL and the export's base path together.
-
-`npm run build` writes `out/`. `npm run verify` checks the exported pages.
-
-CI runs the same three commands, so a push that fails verification does not
-deploy.
+To see it: `python3 -m http.server 8000 -d docs`, then open http://127.0.0.1:8000/.
