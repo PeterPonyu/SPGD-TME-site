@@ -85,5 +85,5 @@ const WAYS = { across: [-50, 202, 2000, 202], rim: [389, 338, 829, 330], stroma:
 $$('.ways button').forEach((b) => b.addEventListener('click', () => { const e = edges(), v = WAYS[b.value].slice(); glide([min(e.r, max(e.l, v[0])), v[1], min(e.r, max(e.l, v[2])), v[3]]); }));
 let last = innerWidth; layout(); at = w < 700 ? 2 : 7; lay(...WAYS.across);
 addEventListener('resize', () => { if (innerWidth !== last) { last = innerWidth; layout(); lay(line.x1, line.y1, line.x2, line.y2); } }); document.fonts?.ready.then(show);
-const copy = $('.copy'); copy?.addEventListener('click', async () => { try { await navigator.clipboard.writeText($('#cite').textContent.trim()); copy.textContent = 'Copied'; } catch { getSelection().selectAllChildren($('#cite')); copy.textContent = 'Selected'; } setTimeout(() => { copy.textContent = 'Copy'; }, 2000); });
+for (const box of document.querySelectorAll('.cite')) { const copy = box.querySelector('.copy'), text = box.querySelector('p'); copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text.textContent.trim()); copy.textContent = 'Copied'; } catch { getSelection().selectAllChildren(text); copy.textContent = 'Selected'; } setTimeout(() => { copy.textContent = 'Copy'; }, 2000); }); }
 })();

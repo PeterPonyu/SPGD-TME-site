@@ -1,8 +1,11 @@
 # SPGD-TME-site
 
-The public page of SPGD-TME, a research project on estimating which cell types occupy a mixed patch of tumour tissue in spatial transcriptomics data. It builds on SPGD.
+The public page of SPGD-TME, which estimates the cell types in a mixed patch of tumour tissue in spatial transcriptomics data. It builds on SPGD.
+
+> Yang R<sup>#</sup>, Ran T<sup>#</sup>, Ran L, Fu Z<sup>*</sup>. *Two locked operators report mixed-spot TME composition on CosMx carcinomas*. Frontiers in Genetics 17, 1981011 (2026). [10.3389/fgene.2026.1981011](https://doi.org/10.3389/fgene.2026.1981011)
 
 - Page: https://peterponyu.github.io/SPGD-TME-site/
+- SPGD-TME, code and numerical checks: https://doi.org/10.5281/zenodo.22759792
 - SPGD, code and result tables: https://doi.org/10.5281/zenodo.21869990 (CC BY 4.0)
 
 ## The site
