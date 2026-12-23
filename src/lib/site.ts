@@ -6,7 +6,7 @@ export const SITE = {
   repoUrl: "https://github.com/PeterPonyu/SPGD-TME-site",
   siteUrl: "https://peterponyu.github.io/SPGD-TME-site/",
   // SPGD is released software this project builds on, reached by its archive.
-  priorArchiveUrl: "https://doi.org/10.5281/zenodo.21869991",
+  priorArchiveUrl: "https://doi.org/10.5281/zenodo.21869990",
   authors: [
     {
       name: "Rui Yang",
