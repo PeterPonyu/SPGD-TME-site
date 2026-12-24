@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPGD-TME: which cell types share a patch of tumour</title>
-<meta name="description" content="A research project on estimating which cell types occupy a mixed patch of tumour tissue in spatial transcriptomics data. It builds on SPGD.">
+<title>SPGD-TME: cell-type composition of tumour tissue</title>
+<meta name="description" content="SPGD-TME estimates the cell-type composition of mixed spots in spatial transcriptomics of tumour tissue.">
 <link rel="canonical" href="https://peterponyu.github.io/SPGD-TME-site/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SPGD-TME: which cell types share a patch of tumour">
-<meta property="og:description" content="Lay a line through a drawn tumour and see, patch by patch, how the mix of cell types changes from the stroma to the nest.">
+<meta property="og:title" content="SPGD-TME: cell-type composition of tumour tissue">
+<meta property="og:description" content="An interactive tumour section with the cell-type composition of each patch, the article and the code.">
 <meta property="og:url" content="https://peterponyu.github.io/SPGD-TME-site/">
 <meta property="og:image" content="https://peterponyu.github.io/SPGD-TME-site/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,14 +23,14 @@
 <div class="field">
 <header class="top">
   <a class="name" href="#main">SPGD-TME</a>
-  <nav aria-label="On this page"><a href="#cells">Cells</a><a href="#project">Project</a><a href="#people">People</a><a href="#code">Code</a></nav>
+  <nav aria-label="On this page"><a href="#cells">Cell types</a><a href="#project">Study</a><a href="#people">Authors</a><a href="#code">Code and citation</a></nav>
   <a class="home" href="https://peterponyu.github.io/">Zeyu Fu</a>
   <button class="mode" type="button" data-theme-toggle aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </header>
 <main id="main">
   <div class="say">
-    <h1>A tumour is a mixture. Of what, and where?</h1>
-    <p>Between the tumour cells live fibroblasts, vessels and immune cells. Spatial transcriptomics measures tissue patch by patch, and a patch usually holds several of them. SPGD-TME is a research project on estimating which cell types occupy such a patch.</p>
+    <h1>Cell-type composition of tumour tissue</h1>
+    <p>Tumour tissue contains fibroblasts, vessels and immune cells between the tumour cells. Spatial transcriptomics measures it in patches that usually hold several cell types. SPGD-TME estimates the cell-type composition of such patches.</p>
   </div>
   <figure>
     <div class="view" role="group" aria-label="Tumour tissue with a line of patches" aria-describedby="alt">
@@ -52,19 +52,19 @@
       </ul>
     </div>
     <div class="under">
-      <p class="ways">Lay the line <button type="button" value="across">across the nest</button> <button type="button" value="rim">along its rim</button> <button type="button" value="stroma">through the stroma</button> or drag A and B. Choose a cell type to light it up in the whole tissue.</p>
-      <figcaption id="alt"><span class="scale" aria-hidden="true"><i></i>100 µm</span> <b>Drawing, not data:</b> a made-up tumour with nests of tumour cells, fibrous stroma around them, immune cells at the rim and small vessels. Each circle is a patch of 55 µm; the bar below it shows the area of each cell type in the patch.</figcaption>
+      <p class="ways">Line: <button type="button" value="across">across the nest</button> <button type="button" value="rim">along its rim</button> <button type="button" value="stroma">through the stroma</button> or drag A and B. Select a cell type to highlight it in the whole tissue.</p>
+      <figcaption id="alt"><span class="scale" aria-hidden="true"><i></i>100 µm</span> <b>Illustration:</b> simulated tumour with nests of tumour cells, fibrous stroma around them, immune cells at the rim and small vessels. Each circle is a patch of 55 µm; the bar below it shows the area of each cell type in the patch.</figcaption>
     </div>
   </figure>
   <section class="cells" id="cells" aria-labelledby="h-cells">
-    <div class="head"><h2 id="h-cells">Who lives in a tumour</h2><p>TME stands for tumour microenvironment: everything around and between the tumour cells.</p></div>
+    <div class="head"><h2 id="h-cells">Cells of the tumour microenvironment</h2><p>The tumour microenvironment (TME) comprises the cells and fibres around and between the tumour cells.</p></div>
     <ul class="cast">
-      <li><canvas aria-hidden="true"></canvas><h3>Tumour cells</h3><p>Divide without control. In this drawing they form dense nests.</p></li>
-      <li><canvas aria-hidden="true"></canvas><h3>Macrophages</h3><p>Take up dead cells and debris. They can hold a tumour back or help it grow.</p></li>
-      <li><canvas aria-hidden="true"></canvas><h3>T cells</h3><p>Can recognise and kill tumour cells, if they reach them.</p></li>
-      <li><canvas aria-hidden="true"></canvas><h3>B cells</h3><p>Give rise to the cells that make antibodies. They tend to sit in clusters.</p></li>
-      <li><canvas aria-hidden="true"></canvas><h3>Vessel cells</h3><p>Line the small blood vessels that supply the tissue.</p></li>
-      <li><canvas aria-hidden="true"></canvas><h3>Fibroblasts</h3><p>Make the fibres of the stroma, the tissue that holds the nests.</p></li>
+      <li><canvas aria-hidden="true"></canvas><h3>Tumour cells</h3><p>Proliferate without control; here they form dense nests.</p></li>
+      <li><canvas aria-hidden="true"></canvas><h3>Macrophages</h3><p>Clear dead cells and debris; can restrain or promote tumour growth.</p></li>
+      <li><canvas aria-hidden="true"></canvas><h3>T cells</h3><p>Can recognise and kill tumour cells.</p></li>
+      <li><canvas aria-hidden="true"></canvas><h3>B cells</h3><p>Give rise to antibody-producing cells; often found in clusters.</p></li>
+      <li><canvas aria-hidden="true"></canvas><h3>Vessel cells</h3><p>Line the small blood vessels of the tissue.</p></li>
+      <li><canvas aria-hidden="true"></canvas><h3>Fibroblasts</h3><p>Produce the fibres of the stroma around the nests.</p></li>
     </ul>
   </section>
 </main>
@@ -72,13 +72,12 @@
 
 <div class="page">
   <section id="project" aria-labelledby="h-project">
-    <h2 id="h-project">The project</h2>
-    <p>SPGD-TME is about the cell-type composition of mixed spots in spatial transcriptomics of tumour tissue. It builds on <a href="https://peterponyu.github.io/SPGD-site/">SPGD</a>, a training-free composition estimator released as a software archive. The SPGD page shows how the signal of a mixed spot comes about and how it can be taken apart.</p>
-    <p>The article: Yang, R.<sup>#</sup>, Ran, T.<sup>#</sup>, Ran, L., Fu, Z.<sup>*</sup> <a href="https://doi.org/10.3389/fgene.2026.1981011">Two locked operators report mixed-spot TME composition on CosMx carcinomas</a>. Frontiers in Genetics 17, 1981011 (2026).</p>
-    <p>The project is neither a prognostic signature nor a clinical test.</p>
+    <h2 id="h-project">Study</h2>
+    <p>SPGD-TME reports the cell-type composition of mixed spots in carcinoma tissue measured with CosMx. It builds on <a href="https://peterponyu.github.io/SPGD-site/">SPGD</a>, a training-free deconvolution method. The SPGD page explains the signal of a mixed spot and its deconvolution.</p>
+    <p>Article: Yang, R.<sup>#</sup>, Ran, T.<sup>#</sup>, Ran, L., Fu, Z.<sup>*</sup> <a href="https://doi.org/10.3389/fgene.2026.1981011">Two locked operators report mixed-spot TME composition on CosMx carcinomas</a>. Frontiers in Genetics 17, 1981011 (2026).</p>
   </section>
   <section id="people" aria-labelledby="h-people">
-    <h2 id="h-people">People</h2>
+    <h2 id="h-people">Authors</h2>
     <ul class="people">
       <li><h3>Rui Yang</h3><p>Department of Medical Engineering, Army Medical University, Chongqing, China</p><a href="https://orcid.org/0009-0009-5669-245X">ORCID 0009-0009-5669-245X</a></li>
       <li><h3>Tianfei Ran</h3><p>Xinqiao Hospital, Second Affiliated Hospital of Army Medical University, Chongqing, China</p><a href="https://orcid.org/0009-0003-0124-7638">ORCID 0009-0003-0124-7638</a></li>
@@ -91,14 +90,14 @@
 <section class="band" id="code" aria-labelledby="h-code">
   <h2 id="h-code">Code and citation</h2>
   <div>
-    <p>The code and the numerical checks of SPGD-TME are <a href="https://doi.org/10.5281/zenodo.22759792">archived on Zenodo</a>. SPGD, the estimator, has <a href="https://doi.org/10.5281/zenodo.21869990">its own archive</a> under the CC BY 4.0 licence. The files of this page are <a href="https://github.com/PeterPonyu/SPGD-TME-site">on GitHub</a>.</p>
-    <p>Please cite the article:</p>
+    <p>SPGD-TME, code and numerical checks: <a href="https://doi.org/10.5281/zenodo.22759792">doi.org/10.5281/zenodo.22759792</a><br>SPGD, code and result tables: <a href="https://doi.org/10.5281/zenodo.21869990">doi.org/10.5281/zenodo.21869990</a> (CC BY 4.0)</p>
+    <p>Citation:</p>
     <div class="cite"><p>Yang, R., Ran, T., Ran, L., &amp; Fu, Z. (2026). Two locked operators report mixed-spot TME composition on CosMx carcinomas. Frontiers in Genetics, 17, 1981011. https://doi.org/<wbr>10.3389/<wbr>fgene.2026.1981011</p><button class="copy" type="button">Copy</button></div>
-    <p class="also">If you use the estimator alone, please cite its archive:</p>
+    <p class="also">SPGD:</p>
     <div class="cite"><p>Fu, Z. (2026). SPGD (version 1.0.1). Zenodo. https://doi.org/<wbr>10.5281/<wbr>zenodo.21869990</p><button class="copy" type="button">Copy</button></div>
   </div>
 </section>
-<footer class="foot"><a href="https://peterponyu.github.io/">Zeyu Fu</a><a href="https://peterponyu.github.io/SPGD-site/">SPGD</a><a href="https://github.com/PeterPonyu/SPGD-TME-site/tree/site-2026-12">Earlier version of this site</a><a href="fonts/OFL.txt">Licence of the fonts</a></footer>
+<footer class="foot"><a href="https://peterponyu.github.io/">Zeyu Fu</a><a href="https://peterponyu.github.io/SPGD-site/">SPGD</a><a href="https://github.com/PeterPonyu/SPGD-TME-site">Source on GitHub</a><a href="https://github.com/PeterPonyu/SPGD-TME-site/tree/site-2026-12">Earlier version of this site</a><a href="fonts/OFL.txt">Licence of the fonts</a></footer>
 <script src="tumour.js"></script>
 <script src="line.js"></script>
 </body>
