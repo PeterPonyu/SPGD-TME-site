@@ -6,7 +6,7 @@ The page of SPGD-TME: cell-type composition of mixed spots in spatial transcript
 
 - Page: https://peterponyu.github.io/SPGD-TME-site/
 - SPGD-TME, code and numerical checks: https://doi.org/10.5281/zenodo.22759792
-- SPGD, code and result tables: https://doi.org/10.5281/zenodo.21869990 (CC BY 4.0)
+- SPGD, code of the method: https://doi.org/10.5281/zenodo.21869990 (MIT)
 
 ## The site
 
